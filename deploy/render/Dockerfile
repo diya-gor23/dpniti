@@ -1,3 +1,11 @@
+FROM node:22-bookworm-slim AS frontend-build
+
+WORKDIR /workspace
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY frontend/ ./frontend/
+RUN npm run build
+
 FROM node:20-bookworm-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -20,6 +28,7 @@ RUN python3 -m venv /opt/venv \
 COPY chatbot/ ./
 
 COPY frontend/ /app/frontend/
+COPY --from=frontend-build /workspace/frontend/dist/ /app/frontend/dist/
 COPY deploy/render/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/render/supervisord.conf /etc/supervisor/conf.d/dpniti.conf
 

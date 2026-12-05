@@ -89,11 +89,12 @@ services:
 
   # ─── Nginx Frontend ───────────────────────────────────
   frontend:
-    image: nginx:alpine
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
     container_name: dpniti_frontend
     restart: unless-stopped
     volumes:
-      - ./frontend:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "80:80"

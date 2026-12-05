@@ -13,7 +13,7 @@ This system helps users:
 
 ## Tech Stack
 
-- Frontend: HTML, CSS, JavaScript
+- Frontend: React, TypeScript, Vite, React Router, Tailwind CSS, Context API, Zustand, TanStack Query
 - Backend: Node.js, Express.js
 - Database: MySQL (authentication) and PostgreSQL (academic chatbot data)
 - Chatbot: Python, FastAPI, OpenRouter / LLM integration
@@ -21,7 +21,7 @@ This system helps users:
 
 ## Architecture
 
-- `frontend/` — static web interface for login, dashboard, faculty pages, profile, timetable, and documents
+- `frontend/` — Vite React SPA in `src/`, with the original static frontend retained alongside it as a fallback
 - `backend/` — authentication API with JWT-based login/logout and session verification
 - `chatbot/` — AI assistant for academic queries with SQL-based retrieval and observability
 - `database/` — database schema for login and academic data
@@ -92,6 +92,28 @@ Do not commit `.env` files or real API keys.
 - Frontend: http://localhost
 - Backend API: http://localhost:5000
 - Chatbot: http://localhost:5001
+
+## Frontend development
+
+The React/TypeScript frontend is built from `frontend/src/`. Install the root
+Node dependencies once, then start Vite:
+
+```powershell
+npm ci
+npm run dev
+```
+
+The production frontend build is written to the ignored `frontend/dist/`
+directory:
+
+```powershell
+npm run build
+```
+
+Docker Compose and the Render deployment image build this SPA before Nginx
+serves it. Existing `.html` URLs remain supported by the React Router fallback.
+The legacy HTML, CSS, and JavaScript files are intentionally retained in
+`frontend/` for rollback; they are not used by the new SPA.
 
 ## Temporary public demo with Cloudflare Quick Tunnel
 

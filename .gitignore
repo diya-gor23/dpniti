@@ -1,4 +1,5 @@
 node_modules/
+frontend/dist/
 .env
 backend/.env
 chatbot/.env
