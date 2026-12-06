@@ -1,0 +1,35 @@
+.profile-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  color: #2c3424;
+  background: radial-gradient(circle at top left, #76806447, transparent 30%), linear-gradient(135deg, #f5f6f2 0%, #daded8 55%, #c8c0aa 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-shell { width: min(100%, 920px); }
+.profile-header { padding: 0 0 28px; text-align: center; }
+.profile-header h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+.profile-body { display: grid; justify-items: center; gap: 20px; }
+.profile-card { display: grid; width: min(100%, 680px); grid-template-columns: 96px 1fr; align-items: center; gap: 20px; }
+.avatar { display: grid; width: 96px; height: 96px; place-items: center; border-radius: 50%; color: white; background: linear-gradient(135deg, #2c3424, #9b9581); font-size: 2.5rem; font-weight: 700; }
+.profile-meta h2 { margin: 0 0 8px; text-align: left; font-size: 1.8rem; }
+.profile-meta .email { color: #768064; overflow-wrap: anywhere; }
+.profile-page .details-grid { display: grid; width: min(100%, 680px); gap: 14px; }
+.profile-page .detail-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #2c34241f; }
+.profile-page .detail-label { color: #768064; font-weight: 600; }
+.profile-page .detail-value { text-align: right; font-weight: 600; }
+.profile-actions { display: flex; width: min(100%, 680px); flex-wrap: wrap; justify-content: center; gap: 12px; }
+.profile-action { padding: 14px 22px; border: 0; border-radius: 14px; cursor: pointer; font-size: 1rem; font-weight: 700; text-decoration: none; transition: transform .2s ease; }
+.profile-action:hover { transform: translateY(-2px); }
+.profile-action.primary { color: white; background: linear-gradient(135deg, #2c3424, #4c5b3e); box-shadow: 0 12px 24px #2c342433; }
+.profile-action.secondary { border: 1px solid #2c34241f; color: #2c3424; background: white; }
+@media (max-width: 640px) {
+  .profile-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .profile-meta h2, .profile-meta .email { text-align: center; }
+  .profile-page .details-grid, .profile-actions { width: 100%; }
+  .profile-page .detail-row { flex-direction: column; align-items: center; text-align: center; }
+  .profile-page .detail-value { text-align: center; }
+}

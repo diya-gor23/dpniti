@@ -1,3 +1,11 @@
+FROM node:22-alpine AS frontend-build
+
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
 FROM node:20-bookworm-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -19,7 +27,7 @@ RUN python3 -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 COPY chatbot/ ./
 
-COPY frontend/ /app/frontend/
+COPY --from=frontend-build /app/frontend/dist/ /app/frontend/
 COPY deploy/render/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/render/supervisord.conf /etc/supervisor/conf.d/dpniti.conf
 

@@ -1,0 +1,84 @@
+.directory-page {
+  min-height: 100vh;
+  padding: 2.5rem 1rem 3rem;
+  color: #2c3424;
+  background: linear-gradient(135deg, #daded8 0%, #9b9581 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.directory-container { width: min(100%, 1200px); margin: 0 auto; }
+.directory-header { margin-bottom: 2.5rem; text-align: center; color: #2c3424; }
+.directory-header h1 { margin: 0 0 .5rem; font-size: 2.5rem; }
+.faculty-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+.directory-page .faculty-card { display: flex; flex-direction: column; align-items: center; padding: 1.8rem 1.2rem 1.6rem; border-radius: 10px; text-align: center; box-shadow: 0 12px 24px #0000001f; transition: transform .3s ease, box-shadow .3s ease; }
+.directory-page .faculty-card:hover { transform: translateY(-8px); box-shadow: 0 16px 32px #0000002e; }
+.faculty-image { display: flex; justify-content: center; width: 100%; margin-bottom: 1rem; }
+.photo-blob { display: flex; width: 150px; height: 150px; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 6px 16px #0000001f; }
+.photo-blob img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-initials { display: grid; width: 100%; height: 100%; place-items: center; color: #daded8; font-size: 2.2rem; font-weight: 700; }
+.faculty-name { color: #2c3424; font-size: 1.05rem; font-weight: 600; }
+.back-btn { display: block; width: fit-content; margin: 2rem auto 0; padding: .8rem 1.5rem; border-radius: 20px; color: #daded8; background: #2c3424; text-decoration: none; font-weight: 600; transition: all .3s ease; }
+.back-btn:hover { background: #4c5b3e; transform: translateX(-5px); }
+.faculty-detail-page { display: flex; align-items: center; justify-content: center; padding: 2rem .5rem; }
+.faculty-detail-container { display: flex; width: min(100%, 1200px); flex-direction: column; align-items: center; gap: 1rem; }
+.detail-content { display: flex; max-width: 1100px; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
+.faculty-header { display: grid; grid-template-columns: auto 1fr; align-items: flex-start; gap: 2.5rem; }
+.photo-container { display: grid; width: 280px; height: 280px; place-items: center; overflow: hidden; border-radius: 50%; background: #9b9581; color: #daded8; font-size: 4rem; box-shadow: 0 10px 30px #00000026; }
+.photo-container img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.faculty-header-info { display: flex; flex: 1; flex-direction: column; gap: .8rem; }
+.faculty-header-info .faculty-name { margin: 0 0 .5rem; font-size: 1.8rem; line-height: 1.2; }
+.info-row { display: grid; grid-template-columns: 120px 1fr; align-items: start; gap: 1rem; }
+.info-label { color: #2c3424; font-size: .9rem; font-weight: 700; }
+.info-value { color: #2c3424; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.info-value a { color: #2c3424; text-decoration: none; }
+.info-value a:hover { text-decoration: underline; }
+.additional-details { margin-top: .5rem; padding-top: 1rem; border-top: 1px solid #9b9581; }
+.additional-details h2 { margin: 0 0 .8rem; font-size: .95rem; }
+.details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.detail-item { display: flex; flex-direction: column; gap: .3rem; }
+.divisions-grid { display: flex; min-height: 220px; align-items: center; gap: 1.6rem; overflow-x: auto; padding: 0 0 .5rem; }
+.division-btn { position: relative; display: flex; min-width: 0; min-height: 220px; flex: 1 1 0; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .5rem; padding: 0 1.6rem .9rem 0; color: #2c3424; text-decoration: none; text-transform: uppercase; transition: transform .3s ease; }
+.division-btn:nth-child(odd) { transform: translateY(-22px); }
+.division-btn:nth-child(even) { transform: translateY(22px); }
+.division-btn:hover { transform: translateY(-5px); }
+.division-btn:nth-child(odd):hover { transform: translateY(-28px); }
+.division-btn:nth-child(even):hover { transform: translateY(16px); }
+.division-btn::after { position: absolute; top: 0; right: 0; bottom: 0; width: 2px; background: #2c342433; content: ""; }
+.division-btn:last-child::after { display: none; }
+.div-number { color: #9ead7e; font-size: 5.4rem; font-weight: 700; line-height: 1; }
+.division-btn:nth-child(1) .div-number { color: #b9c96a; }
+.division-btn:nth-child(2) .div-number { color: #7faf9a; }
+.division-btn:nth-child(3) .div-number { color: #d58876; }
+.division-btn:nth-child(4) .div-number { color: #8b6b4f; }
+.division-btn:nth-child(5) .div-number { color: #9ead7e; }
+.division-btn:nth-child(6) .div-number { color: #6e8b7d; }
+.division-btn:nth-child(7) .div-number { color: #a3947b; }
+.div-label { color: #768064; font-size: 1rem; }
+.students-container { display: flex; width: min(100%, 1400px); min-height: calc(100vh - 5rem); flex-direction: column; margin: 0 auto; }
+.students-container .directory-header h1 { font-size: 2.2rem; letter-spacing: 1px; text-transform: uppercase; }
+.students-container .back-btn { margin-top: 3rem; color: #2c3424; background: none; }
+.students-container .back-btn:hover { color: #768064; background: none; }
+.not-found { margin: auto; text-align: center; color: #768064; }
+
+@media (max-width: 992px) {
+  .faculty-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .photo-container { width: 220px; height: 220px; margin: 0 auto; font-size: 3rem; }
+  .details-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .faculty-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .directory-header h1 { font-size: 1.8rem; }
+  .photo-blob { width: 130px; height: 130px; }
+}
+
+@media (max-width: 600px) {
+  .faculty-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .faculty-header-info .faculty-name { font-size: 1.3rem; }
+  .info-row { grid-template-columns: 80px 1fr; gap: .8rem; }
+  .photo-container { width: 160px; height: 160px; }
+  .divisions-grid { gap: 1.2rem; }
+  .division-btn { min-width: 120px; min-height: 110px; padding-right: 1rem; }
+  .division-btn:nth-child(odd), .division-btn:nth-child(even) { transform: none; }
+  .div-number { font-size: 3.8rem; }
+}

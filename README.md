@@ -13,7 +13,7 @@ This system helps users:
 
 ## Tech Stack
 
-- Frontend: HTML, CSS, JavaScript
+- Frontend: React, TypeScript, Vite, React Router, Tailwind CSS, Zustand, TanStack Query
 - Backend: Node.js, Express.js
 - Database: MySQL (authentication) and PostgreSQL (academic chatbot data)
 - Chatbot: Python, FastAPI, OpenRouter / LLM integration
@@ -21,12 +21,17 @@ This system helps users:
 
 ## Architecture
 
-- `frontend/` — static web interface for login, dashboard, faculty pages, profile, timetable, and documents
+- `frontend/` — Vite-powered React SPA, feature modules, and static assets
 - `backend/` — authentication API with JWT-based login/logout and session verification
 - `chatbot/` — AI assistant for academic queries with SQL-based retrieval and observability
 - `database/` — database schema for login and academic data
 - `docker-compose.yml` — spins up the full application stack
 - `nginx.conf` — serves the frontend and routes requests
+
+The SPA provides login, dashboard, faculty, student, profile, about, contact,
+timetable, and PDF extraction routes. Authentication remains cookie-based and
+is verified by the existing backend. Chat and faculty-edit requests continue
+to use the existing chatbot service.
 
 ## Key Features
 
@@ -92,6 +97,19 @@ Do not commit `.env` files or real API keys.
 - Frontend: http://localhost
 - Backend API: http://localhost:5000
 - Chatbot: http://localhost:5001
+
+### Frontend development
+
+Start the backend and chatbot services, then run Vite with its API proxies:
+
+```powershell
+docker compose up -d db backend chatbot
+Set-Location frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173.
 
 ## Temporary public demo with Cloudflare Quick Tunnel
 
@@ -162,43 +180,6 @@ route, so create or migrate authorized user rows in the Neon `users` table
 before expecting users to log in. The free Render service can sleep after
 inactivity, and Neon's free database scales to zero when idle. Free-tier limits
 can change; keep backups of data you need.
-
-## Public deployment on Oracle Cloud
-
-The Oracle Compose overlay serves the app through Caddy with HTTPS and keeps
-the application APIs and databases off public host ports. Oracle's free-tier
-availability and eligibility can vary; check the estimated cost before
-creating resources. This setup does not create an Oracle account or VM for you.
-
-1. Create an Oracle Cloud account and an eligible free-tier Ubuntu VM. Keep the
-   private SSH key on your computer. In the VM's network rules, allow TCP 22
-   only from your own IP, and allow TCP 80 and 443 for public web access. Do
-   not open ports 3306, 5432, 5000, or 5001.
-2. Set up a free DNS hostname, such as DuckDNS, and point it to the VM's public
-   IP. The hostname must resolve before Caddy can issue an HTTPS certificate.
-3. Install Docker Engine and the Docker Compose plugin on the VM, then clone
-   this repository there.
-4. Copy `.env.example` to `.env` on the VM and replace the placeholders.
-   Configure `APP_DOMAIN`, `ACME_EMAIL`, strong database passwords, a random
-   `JWT_SECRET`, `GEMINI_API_KEY`, and Langfuse's public and secret keys.
-   Generate URL-safe random secrets (for example, `openssl rand -hex 32`).
-   Never commit or share `.env`; keep the Langfuse secret key server-side.
-5. From the repository directory on the VM, start the production stack:
-
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.oracle.yml up -d --build
-   ```
-
-   After DNS has updated, open `https://<your-hostname>`. Caddy obtains and
-   renews the HTTPS certificate automatically. Change `LANGFUSE_HOST` if your
-   Langfuse project uses a different region.
-
-The app has no self-registration endpoint: users must already exist in the
-MySQL `users` table. Confirm you are permitted to host the academic data and
-send chatbot prompts/answers to Langfuse before using real student information.
-Docker volumes persist database data on the VM, but they are not backups; set
-up backups before relying on the deployment. Free-tier limits and charges can
-change, so monitor the provider's billing page.
 
 ## Project Structure
 

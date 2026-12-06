@@ -89,12 +89,10 @@ services:
 
   # ─── Nginx Frontend ───────────────────────────────────
   frontend:
-    image: nginx:alpine
+    build: ./frontend
+    image: dpniti-frontend:latest
     container_name: dpniti_frontend
     restart: unless-stopped
-    volumes:
-      - ./frontend:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "80:80"
     depends_on:

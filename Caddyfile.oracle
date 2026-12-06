@@ -1,7 +1,0 @@
-{
-	email {$ACME_EMAIL}
-}
-
-{$APP_DOMAIN} {
-	reverse_proxy frontend:80
-}
